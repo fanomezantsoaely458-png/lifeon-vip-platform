@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LIFEON — Platform Preview</title>
+  <meta name="description" content="Legal preview of the LIFEON platform.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :body{font-family:Inter,sans-serif}
+    body{background:#090b10;color:#f8fafc;font-family:Inter,sans-serif}
+    .gold{background:linear-gradient(135deg,#fde68a,#f59e0b,#b45309)}
+    .card{background:linear-gradient(145deg,rgba(245,158,11,.10),rgba(15,19,26,.96));border:1px solid rgba(245,158,11,.25)}
+  </style>
+</head>
+<body class="min-h-screen">
+  <header class="border-b border-slate-800 bg-slate-950/90 sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="gold w-10 h-10 rounded-xl grid place-items-center text-slate-950">
+          <i data-lucide="crown" class="w-5 h-5"></i>
+        </div>
+        <div><strong class="text-lg">LIFEON</strong><div class="text-xs text-slate-400">Platform preview</div></div>
+      </div>
+      <button onclick="downloadDemo()" class="px-3 py-2 rounded-lg border border-emerald-500/40 text-emerald-300 text-sm flex items-center gap-2">
+        <i data-lucide="download" class="w-4 h-4"></i><span class="hidden sm:inline">Download preview</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-6">
+    <section class="card rounded-3xl p-6 sm:p-8">
+      <div class="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-300">
+        <i data-lucide="shield-check" class="w-4 h-4"></i> Public preview only
+      </div>
+      <h1 class="mt-4 text-3xl sm:text-5xl font-extrabold tracking-tight">LIFEON Membership Platform</h1>
+      <p class="mt-4 max-w-2xl text-slate-300">A transparent demonstration website. This preview does not process payments, hold funds, accept withdrawals, guarantee earnings, or create real member accounts.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button onclick="showSection('features')" class="gold px-5 py-3 rounded-xl text-slate-950 font-bold">View features</button>
+        <button onclick="showSection('legal')" class="px-5 py-3 rounded-xl border border-slate-700 text-slate-200 font-semibold">Terms & privacy</button>
+      </div>
+    </section>
+
+    <section id="features" class="grid sm:grid-cols-3 gap-4">
+      <article class="rounded-2xl border border-slate-800 bg-slate-900 p-5"><i data-lucide="layout-dashboard" class="text-amber-400 w-6 h-6"></i><h2 class="mt-3 font-bold">Dashboard</h2><p class="mt-1 text-sm text-slate-400">Clean responsive interface for future authorized services.</p></article>
+      <article class="rounded-2xl border border-slate-800 bg-slate-900 p-5"><i data-lucide="users" class="text-sky-400 w-6 h-6"></i><h2 class="mt-3 font-bold">Community</h2><p class="mt-1 text-sm text-slate-400">Referral features require a compliant, documented program.</p></article>
+      <article class="rounded-2xl border border-slate-800 bg-slate-900 p-5"><i data-lucide="lock-keyhole" class="text-emerald-400 w-6 h-6"></i><h2 class="mt-3 font-bold">Security-first</h2><p class="mt-1 text-sm text-slate-400">Real accounts and money movement require secure server-side systems.</p></article>
+    </section>
+
+    <section id="legal" class="rounded-3xl border border-slate-800 bg-slate-900 p-6 space-y-5">
+      <div><h2 class="text-xl font-bold">Terms of Use</h2><p class="mt-2 text-sm text-slate-300">This website is a public UI preview. It does not provide investment advice or guarantee profit. No deposit or withdrawal is available. Any future financial service must comply with applicable Malagasy law and obtain required authorization.</p></div>
+      <div><h2 class="text-xl font-bold">Privacy Notice</h2><p class="mt-2 text-sm text-slate-300">This preview does not intentionally collect personal or payment information. Do not enter passwords, identity documents, mobile-money credentials, or financial details. Hosting providers may process standard access logs.</p></div>
+      <div><h2 class="text-xl font-bold">Risk and Compliance</h2><p class="mt-2 text-sm text-slate-300">Before accepting money or offering earnings, consult qualified legal and financial professionals. Obtain a real payment processor, implement AML/KYC procedures where required, and publish accurate operator and support details.</p></div>
+    </section>
+
+    <section class="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5 text-sm text-amber-100">
+      <strong>Demo status:</strong> financial activity is disabled. UI functions are informational only.
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800 mt-8">
+    <div class="max-w-5xl mx-auto px-4 py-6 text-xs text-slate-500 flex flex-wrap justify-between gap-2">
+      <span>© <span id="year"></span> LIFEON</span>
+      <span>Preview—not a financial service</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function showSection(id) {
+      document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+    function downloadDemo() {
+      const source = '<!doctype html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([source], {type:'text/html;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'lifeon_preview.html';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
